@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	 * @param {string} title - iframeのタイトル
 	 */
 	const openModal = (url, title = '') => {
-		if (!url) {
+		if (!isValidUrl(url)) {
 			return;
 		}
 
@@ -212,18 +212,27 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 
 	/**
-	 * 有効なURLかどうかを判定（javascript:やmailto:などを除外）
+	 * 有効なURLかどうかを判定（http/https 以外のスキームとページ内リンクを除外）
+	 *
+	 * javascript: などを大文字小文字や空白・制御文字で偽装されても通さないよう、
+	 * 文字列の前方一致ではなく URL として解析したうえで http/https のみ許可する。
 	 *
 	 * @param {string} url - チェックするURL
 	 * @return {boolean} 有効なURLの場合はtrue
 	 */
 	const isValidUrl = (url) => {
 		if (!url) return false;
-		// javascript:, mailto:, tel:, # などを除外
-		if (url.startsWith('javascript:') || url.startsWith('mailto:') || url.startsWith('tel:') || url === '#' || url.startsWith('#')) {
+		const trimmed = url.trim();
+		// # で始まるページ内リンクは除外
+		if (trimmed === '' || trimmed.startsWith('#')) {
 			return false;
 		}
-		return true;
+		try {
+			const linkUrl = new URL(trimmed, window.location.href);
+			return linkUrl.protocol === 'http:' || linkUrl.protocol === 'https:';
+		} catch (e) {
+			return false;
+		}
 	};
 
 	// クリックイベント（キャプチャフェーズでテーマより先に処理）
@@ -267,6 +276,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		// クリックされたURLを保存
 		lastClickedUrl = url;
+
+		// http/https 以外の URL はモーダル（iframe）に読み込まない
+		if (!isValidUrl(url)) {
+			return;
+		}
 
 		// YouTubeのURLの場合はテーマ標準機能を使用
 		if (url && isYouTubeUrl(url)) {
