@@ -3,7 +3,7 @@
  * Plugin Name: unitone Link Modal Ext
  * Plugin URI: https://github.com/inc2734/unitone
  * Description: unitone テーマのメディアリンク機能を拡張し、リンク先をモーダル（iframe）で表示できるようにします。
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: NExT-Season
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UNITONE_LINK_MODAL_EXT_VERSION', '1.0.1' );
+define( 'UNITONE_LINK_MODAL_EXT_VERSION', '1.0.2' );
 define( 'UNITONE_LINK_MODAL_EXT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'UNITONE_LINK_MODAL_EXT_URL', plugin_dir_url( __FILE__ ) );
 
