@@ -1,6 +1,6 @@
 {
 	"name": "unitone-link-modal-ext",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "unitone テーマのメディアリンク機能を拡張し、リンク先をモーダルで表示",
 	"scripts": {
 		"build": "wp-scripts build",
